@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>TabFold</string>
+  <key>CFBundleDisplayName</key><string>TabFold</string>
+  <key>CFBundleExecutable</key><string>TabFold</string>
+  <key>CFBundleIconFile</key><string>TabFold.icns</string>
+  <key>CFBundleIdentifier</key><string>local.tabfold.safari</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSAccessibilityUsageDescription</key>
+  <string>TabFold uses Accessibility to fold other tab groups in Safari’s sidebar when you switch groups.</string>
+</dict>
+</plist>
