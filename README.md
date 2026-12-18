@@ -1,6 +1,6 @@
 # TabFold for Safari
 
-A local Mac menu bar app that folds the other groups in Safari’s Tab Groups sidebar when you select a different group. It leaves the new group as you found it unless you enable **Also Expand Selected Group**. Switching tabs inside a group or expanding an inactive group to peek at it does not trigger a fold.
+A Mac menu bar app that folds the other groups in Safari’s Tab Groups sidebar when you select a different group. 
 
 ## Download
 
