@@ -16,8 +16,19 @@ cp Info.plist "$app/Contents/"
 plutil -lint "$app/Contents/Info.plist"
 xcrun swiftc -swift-version 5 -module-cache-path "$cache" Artwork/Icon.swift -o "$tmp/icon"
 "$tmp/icon" "$app/Contents/Resources/TabFold.icns"
-xcrun swiftc -swift-version 5 -warnings-as-errors -O -whole-module-optimization -module-cache-path "$cache" \
-  -target "$(uname -m)-apple-macos13.0" Sources/*.swift -o "$app/Contents/MacOS/TabFold"
+target="$app/Contents/MacOS/TabFold"
+compile_tabfold() {
+  xcrun swiftc -swift-version 5 -warnings-as-errors -O -whole-module-optimization \
+    -module-cache-path "$cache" -target "$1-apple-macos13.0" -module-name TabFold Sources/*.swift -o "$2"
+}
+if [[ "${UNIVERSAL:-0}" == 1 ]]; then
+  compile_tabfold arm64 "$tmp/arm64"
+  compile_tabfold x86_64 "$tmp/x86_64"
+  xcrun lipo -create "$tmp/arm64" "$tmp/x86_64" -output "$target"
+else
+  compile_tabfold "$(uname -m)" "$target"
+fi
+cp LICENSE "$app/Contents/Resources/LICENSE"
 codesign --force --sign - --timestamp=none --options runtime "$app"
 codesign --verify --strict --verbose=2 "$app"
 mv "$app" "$dest/"
